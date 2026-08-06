@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="Sandbox/Sandbox.vcxproj" Id="783b4fcf-961b-493b-9a10-8e45996a0394" />
+  <Project Path="MIngo/MIngo.vcxproj" Id="a6d48a1f-28ff-4b42-8273-96ac64f9e194" />
+</Solution>
