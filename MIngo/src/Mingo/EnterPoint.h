@@ -1,11 +1,12 @@
 #pragma once
-#ifdef MG_PALTFORM_WIONDOWS
+#ifdef MG_PLATFORM_WINDOWS
 extern Mingo::Application* Mingo::CreateApplication();
-
 int main(int argc, char** argv) {
-	auto app = Mingo::CreateApplication();
-	app->Run();
-	delete app;
-	return 0;
+    Mingo::Log::Init();
+    MG_CORE_INFO("initialize Log!");
+    auto app = Mingo::CreateApplication();
+    app->Run();
+    delete app;
+    return 0;
 }
-#endif // MG_PALTFORM_WIONDOWS
+#endif

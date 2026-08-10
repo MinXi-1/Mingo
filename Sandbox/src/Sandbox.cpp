@@ -1,14 +1,19 @@
 #include <Mingo.h>
-class Sandbox:public Mingo::Application
+class ExampleLayer :public Mingo::Layer
 {
 public:
-	Sandbox() {
-
-	}
-
-	~Sandbox(){
-
-	}
+    void OnUpdate()override {
+        MG_INFO("Example::Update");
+    }
+    void OnEvent(Mingo::Event& e)override {
+        MG_TRACE(e.ToString());
+    }
+};
+class Sandbox :public Mingo::Application
+{
+public:
+    Sandbox() {}
+    ~Sandbox(){}
 private:
 
 };
