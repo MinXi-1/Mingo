@@ -1,0 +1,6 @@
+[submodule "MIngo/vendor/spdlog"]
+	path = MIngo/vendor/spdlog
+	url = https://gh-proxy.org/https://github.com/gabime/spdlog.git
+[submodule "MIngo/vendor/GLFW"]
+	path = MIngo/vendor/GLFW
+	url = https://gh-proxy.org/https://github.com/glfw/glfw
