@@ -4,3 +4,6 @@
 [submodule "MIngo/vendor/GLFW"]
 	path = MIngo/vendor/GLFW
 	url = https://gh-proxy.org/https://github.com/glfw/glfw
+[submodule "MIngo/vendor/imgui"]
+	path = MIngo/vendor/imgui
+	url = https://gh-proxy.org/https://github.com/ocornut/imgui

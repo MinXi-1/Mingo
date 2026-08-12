@@ -12,8 +12,12 @@ outputdir = "%{cfg.buildcfg}-%{cfg.system}-%{cfg.architecture}"
 
 IncludeDirs = {}
 IncludeDirs["GLFW"] = "Mingo/vendor/GLFW/include"
+IncludeDirs["Glad"] = "Mingo/vendor/Glad/include"
 IncludeDirs["spdlog"] = "Mingo/vendor/spdlog/include"
+IncludeDirs["ImGui"] = "Mingo/vendor/imgui"
 include "Mingo/vendor/GLFW"
+include "Mingo/vendor/Glad"
+include "Mingo/vendor/imgui"
 project "Mingo"
 	location "Mingo"
 	kind "SharedLib"
@@ -32,10 +36,14 @@ project "Mingo"
 	{
         "%{prj.name}/src",
         "%{IncludeDirs.spdlog}",
-        "%{IncludeDirs.GLFW}"
+        "%{IncludeDirs.GLFW}",
+        "%{IncludeDirs.ImGui}",
+        "%{IncludeDirs.Glad}"
 	}
     links{
         "GLFW",
+        "Glad",
+        "ImGui",
         "opengl32.lib"
     }
 	filter "system:windows"
@@ -47,7 +55,8 @@ project "Mingo"
 		{
 			"MG_PLATFORM_WINDOWS",
 			"MG_BUILD_DLL",
-            "MG_ENABLE_ASSERTS"
+            "MG_ENABLE_ASSERTS",
+            "GLFW_INCLUDE_NONE"
 		}
 
 		postbuildcommands

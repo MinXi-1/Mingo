@@ -79,8 +79,8 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>mgpch.h</PrecompiledHeaderFile>
       <WarningLevel>Level3</WarningLevel>
-      <PreprocessorDefinitions>MG_PLATFORM_WINDOWS;MG_BUILD_DLL;MG_ENABLE_ASSERTS;MINGO_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>src;vendor\spdlog\include;vendor\GLFW\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>MG_PLATFORM_WINDOWS;MG_BUILD_DLL;MG_ENABLE_ASSERTS;GLFW_INCLUDE_NONE;MINGO_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>src;vendor\spdlog\include;vendor\GLFW\include;vendor\imgui;vendor\Glad\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
       <Optimization>Disabled</Optimization>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
@@ -104,8 +104,8 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>mgpch.h</PrecompiledHeaderFile>
       <WarningLevel>Level3</WarningLevel>
-      <PreprocessorDefinitions>MG_PLATFORM_WINDOWS;MG_BUILD_DLL;MG_ENABLE_ASSERTS;MINGO_RELEASE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>src;vendor\spdlog\include;vendor\GLFW\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>MG_PLATFORM_WINDOWS;MG_BUILD_DLL;MG_ENABLE_ASSERTS;GLFW_INCLUDE_NONE;MINGO_RELEASE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>src;vendor\spdlog\include;vendor\GLFW\include;vendor\imgui;vendor\Glad\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <Optimization>Full</Optimization>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
@@ -133,8 +133,8 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>mgpch.h</PrecompiledHeaderFile>
       <WarningLevel>Level3</WarningLevel>
-      <PreprocessorDefinitions>MG_PLATFORM_WINDOWS;MG_BUILD_DLL;MG_ENABLE_ASSERTS;MINGO_DIST;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>src;vendor\spdlog\include;vendor\GLFW\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>MG_PLATFORM_WINDOWS;MG_BUILD_DLL;MG_ENABLE_ASSERTS;GLFW_INCLUDE_NONE;MINGO_DIST;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>src;vendor\spdlog\include;vendor\GLFW\include;vendor\imgui;vendor\Glad\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <Optimization>Full</Optimization>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
@@ -166,17 +166,22 @@
     <ClInclude Include="src\Mingo\Events\Event.h" />
     <ClInclude Include="src\Mingo\Events\KeyEvent.h" />
     <ClInclude Include="src\Mingo\Events\MouseEvent.h" />
+    <ClInclude Include="src\Mingo\ImGui\ImGuiLayer.h" />
     <ClInclude Include="src\Mingo\Layer.h" />
     <ClInclude Include="src\Mingo\LayerStack.h" />
     <ClInclude Include="src\Mingo\Log.h" />
     <ClInclude Include="src\Mingo\Window.h" />
+    <ClInclude Include="src\Platfom\OpenGL\ImGuiOpenGL.h" />
+    <ClInclude Include="src\Platfom\OpenGL\ImGuiOpenGLLoder.h" />
     <ClInclude Include="src\Platfom\Window\WindowsWindow.h" />
     <ClInclude Include="src\mgpch.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Mingo\Application.cpp" />
+    <ClCompile Include="src\Mingo\ImGui\ImGuiLayer.cpp" />
     <ClCompile Include="src\Mingo\LayerStack.cpp" />
     <ClCompile Include="src\Mingo\Log.cpp" />
+    <ClCompile Include="src\Platfom\OpenGL\ImGuiOpenGL.cpp" />
     <ClCompile Include="src\Platfom\Window\WindowsWindow.cpp" />
     <ClCompile Include="src\mgpch.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
@@ -185,6 +190,12 @@
   <ItemGroup>
     <ProjectReference Include="vendor\GLFW\GLFW.vcxproj">
       <Project>{154B857C-0182-860D-AA6E-6C109684020F}</Project>
+    </ProjectReference>
+    <ProjectReference Include="vendor\Glad\Glad.vcxproj">
+      <Project>{BDD6857C-A90D-870D-52FA-6C103E10030F}</Project>
+    </ProjectReference>
+    <ProjectReference Include="vendor\imgui\ImGui.vcxproj">
+      <Project>{C0FF640D-2C14-8DBE-F595-301E616989EF}</Project>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

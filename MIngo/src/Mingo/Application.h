@@ -14,10 +14,13 @@ namespace Mingo {
         bool OnWindowsClose(WindowCloseEvent& e);
         void PushLayer(Layer*);
         void PushOverLay(Layer*);
+        static inline Application* Instance() { return s_Instance; }
+        inline Window& GetWindow() { return *m_Window; }
     private:
         bool m_Running = true;
         std::unique_ptr<Window> m_Window;
         LayerStack m_LayerStack;
+        static Application* s_Instance;
 	};
 	Application* CreateApplication();
 }

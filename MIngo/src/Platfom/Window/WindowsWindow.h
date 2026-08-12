@@ -1,5 +1,6 @@
 #pragma once
 #include "Mingo/Window.h"
+
 #include "GLFW/glfw3.h"
 namespace Mingo {
     class WindowsWindow : public Window

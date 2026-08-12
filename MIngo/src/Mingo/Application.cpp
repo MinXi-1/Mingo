@@ -1,11 +1,12 @@
 #include "mgpch.h"
 #include "Application.h"
 #include "Log.h"
+#include "glad/gl.h"
 namespace Mingo {
-#define BIND_EVENT_FN(x) std::bind(&Application::x,this,std::placeholders::_1)
+    Application* Application::s_Instance = nullptr;
     void Application::OnEvent(Event& e) {
         EventDispatcher dispatcher(e);
-        dispatcher.Dispatch<WindowCloseEvent>(BIND_EVENT_FN(OnWindowsClose));
+        dispatcher.Dispatch<WindowCloseEvent>(BIND_EVENT_FN(Application::OnWindowsClose));
         MG_CORE_TRACE(e.ToString());
         for (auto it = m_LayerStack.end();it != m_LayerStack.begin();)
         {
@@ -15,14 +16,18 @@ namespace Mingo {
         }
     }
     Application::Application() {
+        MG_ASSERT(!s_Instance, "Only one Instance of application!");
+        s_Instance = this;
         m_Window = std::unique_ptr<Window>(Window::Create());
-        m_Window->SetEventCallback(BIND_EVENT_FN(OnEvent));
+        m_Window->SetEventCallback(BIND_EVENT_FN(Application::OnEvent));
     }
     void Application::PushLayer(Layer* layer) {
         m_LayerStack.PushLayer(layer);
+        layer->OnAttach();
     }
     void Application::PushOverLay(Layer* layer) {
         m_LayerStack.PushOverLay(layer);
+        layer->OnAttach();
     }
     bool Application::OnWindowsClose(WindowCloseEvent& e) {
         m_Running = false;
@@ -33,11 +38,13 @@ namespace Mingo {
     void Application::Run() {
         while (m_Running)
         {
-            m_Window->OnUpdate();
+            glClearColor(1.0, 1.0, 1.0, 1.0);
+            glClear(GL_COLOR_BUFFER_BIT);
             for (auto o:m_LayerStack)
             {
                 o->OnUpdate();
             }
+            m_Window->OnUpdate();
         }
     }
 }

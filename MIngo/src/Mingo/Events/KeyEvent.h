@@ -31,4 +31,13 @@ namespace Mingo {
         }
         EVENT_CLASS_TYPE(KeyReleased)
     };
+    class MINGO_API KeyTypedEvent : public KeyEvent {
+    public:
+        KeyTypedEvent(int keycode)
+            : KeyEvent(keycode) {}
+        std::string ToString() const override {
+            return std::string("KeyTyped: ") + std::to_string(m_KeyCode);
+        }
+        EVENT_CLASS_TYPE(KeyTyped)
+    };
 }

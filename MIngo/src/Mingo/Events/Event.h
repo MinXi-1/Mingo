@@ -24,8 +24,6 @@ namespace Mingo {
                                 virtual const char* GetName() const override { return #type; }
 
 #define EVENT_CLASS_CATEGORY(category) virtual int GetCategoryFlags() const override { return category; }
-
-
     class MINGO_API Event {
         friend class EventDispatcher;
     public:

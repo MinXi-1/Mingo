@@ -4,6 +4,7 @@
 #include "Mingo/Events/ApplicationEvent.h"
 #include "Mingo/Events/KeyEvent.h"
 #include "Mingo/Events/MouseEvent.h"
+#include "glad/gl.h"
 namespace Mingo {
 #ifdef MG_PLATFORM_WINDOWS
     Window* Window::Create(const WindowProps& props) {
@@ -33,8 +34,16 @@ namespace Mingo {
         }
         m_Window = glfwCreateWindow((int)props.Width, (int)props.Height, m_Data.Title.c_str(), nullptr, nullptr);
         glfwMakeContextCurrent(m_Window);
+        int status = gladLoaderLoadGL();
+        MG_ASSERT(status, "Failed to init Glad!");
         glfwSetWindowUserPointer(m_Window, &m_Data);
         SetVSync(true);
+        glfwSetCharCallback(m_Window, [](GLFWwindow* window, unsigned int character)
+        {
+                WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
+                KeyTypedEvent event(character);
+                data.EventCallback(event);
+        });
         glfwSetWindowSizeCallback(m_Window, [](GLFWwindow* window, int width, int height)
         {
                 WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);

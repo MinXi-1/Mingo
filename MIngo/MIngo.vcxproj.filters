@@ -7,8 +7,14 @@
     <Filter Include="Mingo\Events">
       <UniqueIdentifier>{63FF789B-4F62-0840-F8E7-40F6E429D4C2}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Mingo\ImGui">
+      <UniqueIdentifier>{C9D41FA0-358A-9895-BE7E-926C2A338F99}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Platfom">
       <UniqueIdentifier>{1863FC14-8442-7BB0-8D5A-0687F9B8E111}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Platfom\OpenGL">
+      <UniqueIdentifier>{4CA1579F-386F-4BA5-2103-BCCB0D70270A}</UniqueIdentifier>
     </Filter>
     <Filter Include="Platfom\Window">
       <UniqueIdentifier>{FF0487B1-EBD2-7AB7-D466-EBDDC0D3561C}</UniqueIdentifier>
@@ -37,30 +43,51 @@
     <ClInclude Include="src\Mingo\Events\MouseEvent.h">
       <Filter>Mingo\Events</Filter>
     </ClInclude>
+    <ClInclude Include="src\Mingo\ImGui\ImGuiLayer.h">
+      <Filter>Mingo\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Mingo\Layer.h">
+      <Filter>Mingo</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Mingo\LayerStack.h">
+      <Filter>Mingo</Filter>
+    </ClInclude>
     <ClInclude Include="src\Mingo\Log.h">
       <Filter>Mingo</Filter>
     </ClInclude>
     <ClInclude Include="src\Mingo\Window.h">
       <Filter>Mingo</Filter>
     </ClInclude>
+    <ClInclude Include="src\Platfom\OpenGL\ImGuiOpenGL.h">
+      <Filter>Platfom\OpenGL</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Platfom\OpenGL\ImGuiOpenGLLoder.h">
+      <Filter>Platfom\OpenGL</Filter>
+    </ClInclude>
     <ClInclude Include="src\Platfom\Window\WindowsWindow.h">
       <Filter>Platfom\Window</Filter>
     </ClInclude>
     <ClInclude Include="src\mgpch.h" />
-    <ClInclude Include="src\Mingo\Layer.h" />
-    <ClInclude Include="src\Mingo\LayerStack.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Mingo\Application.cpp">
       <Filter>Mingo</Filter>
     </ClCompile>
+    <ClCompile Include="src\Mingo\ImGui\ImGuiLayer.cpp">
+      <Filter>Mingo\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Mingo\LayerStack.cpp">
+      <Filter>Mingo</Filter>
+    </ClCompile>
     <ClCompile Include="src\Mingo\Log.cpp">
       <Filter>Mingo</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Platfom\OpenGL\ImGuiOpenGL.cpp">
+      <Filter>Platfom\OpenGL</Filter>
     </ClCompile>
     <ClCompile Include="src\Platfom\Window\WindowsWindow.cpp">
       <Filter>Platfom\Window</Filter>
     </ClCompile>
     <ClCompile Include="src\mgpch.cpp" />
-    <ClCompile Include="src\Mingo\LayerStack.cpp" />
   </ItemGroup>
 </Project>
