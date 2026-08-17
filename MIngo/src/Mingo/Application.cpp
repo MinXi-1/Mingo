@@ -2,12 +2,13 @@
 #include "Application.h"
 #include "Log.h"
 #include "glad/gl.h"
+#include "Input.h"
 namespace Mingo {
     Application* Application::s_Instance = nullptr;
     void Application::OnEvent(Event& e) {
         EventDispatcher dispatcher(e);
         dispatcher.Dispatch<WindowCloseEvent>(BIND_EVENT_FN(Application::OnWindowsClose));
-        MG_CORE_TRACE(e.ToString());
+        //MG_CORE_TRACE(e.ToString());
         for (auto it = m_LayerStack.end();it != m_LayerStack.begin();)
         {
             (*--it)->OnEvent(e);

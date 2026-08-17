@@ -7,3 +7,6 @@
 [submodule "MIngo/vendor/imgui"]
 	path = MIngo/vendor/imgui
 	url = https://gh-proxy.org/https://github.com/ocornut/imgui
+[submodule "MIngo/vendor/glm"]
+	path = MIngo/vendor/glm
+	url = https://gh-proxy.org/https://github.com/g-truc/glm

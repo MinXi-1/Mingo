@@ -2,12 +2,15 @@
 class ExampleLayer :public Mingo::Layer
 {
 public:
+    ExampleLayer()
+        :Layer("ExampleLayer")
+    {
+    }
     void OnUpdate()override {
-        MG_INFO("Example::Update");
-        
+        if (Mingo::Input::IsKeyPressed(MG_KEY_W))
+            MG_INFO("W is pressed");
     }
     void OnEvent(Mingo::Event& e)override {
-        MG_TRACE(e.GetName());
     }
 };
 class Sandbox :public Mingo::Application

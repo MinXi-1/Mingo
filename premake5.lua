@@ -15,6 +15,8 @@ IncludeDirs["GLFW"] = "Mingo/vendor/GLFW/include"
 IncludeDirs["Glad"] = "Mingo/vendor/Glad/include"
 IncludeDirs["spdlog"] = "Mingo/vendor/spdlog/include"
 IncludeDirs["ImGui"] = "Mingo/vendor/imgui"
+IncludeDirs["glm"] = "Mingo/vendor/glm"
+
 include "Mingo/vendor/GLFW"
 include "Mingo/vendor/Glad"
 include "Mingo/vendor/imgui"
@@ -30,7 +32,8 @@ project "Mingo"
 	files
 	{
 		"%{prj.name}/src/**.h",
-		"%{prj.name}/src/**.cpp"
+		"%{prj.name}/src/**.cpp",
+		"%{prj.name}/vendor/glm/glm/**.hpp"
 	}
 	includedirs
 	{
@@ -38,6 +41,7 @@ project "Mingo"
         "%{IncludeDirs.spdlog}",
         "%{IncludeDirs.GLFW}",
         "%{IncludeDirs.ImGui}",
+        "%{IncludeDirs.glm}",
         "%{IncludeDirs.Glad}"
 	}
     links{
@@ -88,6 +92,7 @@ project "Sandbox"
 	}
 	includedirs
 	{
+        "%{IncludeDirs.glm}",
 		"Mingo/vendor/spdlog/include",
 		"Mingo/src"
 	}
