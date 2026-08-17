@@ -54,7 +54,7 @@ project "Mingo"
 		cppdialect "C++20"
 		staticruntime "On"
 		systemversion "latest"
-
+        buildoptions "/utf-8"
 		defines
 		{
 			"MG_PLATFORM_WINDOWS",
@@ -105,7 +105,7 @@ project "Sandbox"
 		cppdialect "C++20"
 		staticruntime "On"
 		systemversion "latest"
-
+        buildoptions "/utf-8"
 		defines
 		{
 			"MG_PLATFORM_WINDOWS",
