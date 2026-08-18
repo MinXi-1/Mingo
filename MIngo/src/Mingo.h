@@ -9,4 +9,5 @@
 //------EntryPoint------------
 #include "Mingo/Log.h"
 #include "Mingo/EnterPoint.h"
-//----------------------------
+//------Addition--------------
+#include "../vendor/imgui/imgui.h"

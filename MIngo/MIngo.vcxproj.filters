@@ -16,9 +16,6 @@
     <Filter Include="src\Platfom">
       <UniqueIdentifier>{2F63361E-9B18-AF13-240D-A9EA90C1A517}</UniqueIdentifier>
     </Filter>
-    <Filter Include="src\Platfom\OpenGL">
-      <UniqueIdentifier>{83C13BFD-6FA5-FC52-D805-F7A5C408E7D4}</UniqueIdentifier>
-    </Filter>
     <Filter Include="src\Platfom\Window">
       <UniqueIdentifier>{36256B0F-2209-2C65-8B69-26B8776C16E7}</UniqueIdentifier>
     </Filter>
@@ -92,12 +89,6 @@
     </ClInclude>
     <ClInclude Include="src\Mingo\Window.h">
       <Filter>src\Mingo</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Platfom\OpenGL\ImGuiOpenGL.h">
-      <Filter>src\Platfom\OpenGL</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Platfom\OpenGL\ImGuiOpenGLLoder.h">
-      <Filter>src\Platfom\OpenGL</Filter>
     </ClInclude>
     <ClInclude Include="src\Platfom\Window\WindowInput.h">
       <Filter>src\Platfom\Window</Filter>
@@ -953,14 +944,14 @@
     <ClCompile Include="src\Mingo\ImGui\ImGuiLayer.cpp">
       <Filter>src\Mingo\ImGui</Filter>
     </ClCompile>
+    <ClCompile Include="src\Mingo\ImGui\ImGuibuild.cpp">
+      <Filter>src\Mingo\ImGui</Filter>
+    </ClCompile>
     <ClCompile Include="src\Mingo\LayerStack.cpp">
       <Filter>src\Mingo</Filter>
     </ClCompile>
     <ClCompile Include="src\Mingo\Log.cpp">
       <Filter>src\Mingo</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Platfom\OpenGL\ImGuiOpenGL.cpp">
-      <Filter>src\Platfom\OpenGL</Filter>
     </ClCompile>
     <ClCompile Include="src\Platfom\Window\WindowInput.cpp">
       <Filter>src\Platfom\Window</Filter>

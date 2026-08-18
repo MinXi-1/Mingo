@@ -4,6 +4,7 @@
 #include "Events/ApplicationEvent.h"
 #include "LayerStack.h"
 #include "Window.h"
+#include "Mingo/ImGui/ImGuiLayer.h"
 namespace Mingo {
 	class MINGO_API Application{
 	public:
@@ -19,6 +20,7 @@ namespace Mingo {
     private:
         bool m_Running = true;
         std::unique_ptr<Window> m_Window;
+        ImGuiLayer* m_ImGuiLayer;
         LayerStack m_LayerStack;
         static Application* s_Instance;
 	};

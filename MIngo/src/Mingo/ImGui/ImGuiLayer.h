@@ -9,20 +9,13 @@ namespace Mingo {
     public:
         ImGuiLayer();
         ~ImGuiLayer();
-        void OnAttach();
-        void OnDetach();
-        void OnUpdate();
-        void OnEvent(Event& e);
-
+        virtual void OnAttach() override;
+        virtual void OnDetach() override;
+        virtual void OnUpdate() override;
+        virtual void OnRender() override;
+        void Begin();
+        void End();
     private:
-        bool MouseMoveCallBack(MouseMovedEvent& e);
-        bool MouseButtonPressedCallBack(MouseButtonPressedEvent& e);
-        bool MouseButtonReleasedCallBack(MouseButtonReleasedEvent& e);
-        bool MouseScrolledCallBack(MouseScrolledEvent& e);
-        bool WindowResizeCallBack(WindowResizeEvent& e);
-        bool KeyPressedCallBack(KeyPressedEvent& e);
-        bool KeyReleasedCallBack(KeyReleasedEvent& e);
-        bool KeyTypedCallBack(KeyTypedEvent& e);
         float m_Time = 0;
     };
 }

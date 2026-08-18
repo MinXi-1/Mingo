@@ -10,6 +10,11 @@ public:
         if (Mingo::Input::IsKeyPressed(MG_KEY_W))
             MG_INFO("W is pressed");
     }
+    void OnRender() {
+        ImGui::Begin("Test");
+        ImGui::Text("Hellow");
+        ImGui::End();
+    }
     void OnEvent(Mingo::Event& e)override {
     }
 };
@@ -18,7 +23,6 @@ class Sandbox :public Mingo::Application
 public:
     Sandbox() {
         PushLayer(new ExampleLayer());
-        PushOverLay(new Mingo::ImGuiLayer());
     }
     ~Sandbox(){}
 private:

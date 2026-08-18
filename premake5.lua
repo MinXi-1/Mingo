@@ -22,7 +22,7 @@ include "Mingo/vendor/Glad"
 include "Mingo/vendor/imgui"
 project "Mingo"
 	location "Mingo"
-	kind "SharedLib"
+	kind "StaticLib"
 	language "C++"
 	targetdir ("bin/" .. outputdir .. "/%{prj.name}")
 	objdir ("bin-int/" .. outputdir .. "/%{prj.name}")

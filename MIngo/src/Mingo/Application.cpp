@@ -21,6 +21,8 @@ namespace Mingo {
         s_Instance = this;
         m_Window = std::unique_ptr<Window>(Window::Create());
         m_Window->SetEventCallback(BIND_EVENT_FN(Application::OnEvent));
+        m_ImGuiLayer = new ImGuiLayer();
+        PushOverLay(m_ImGuiLayer);
     }
     void Application::PushLayer(Layer* layer) {
         m_LayerStack.PushLayer(layer);
@@ -42,9 +44,11 @@ namespace Mingo {
             glClearColor(1.0, 1.0, 1.0, 1.0);
             glClear(GL_COLOR_BUFFER_BIT);
             for (auto o:m_LayerStack)
-            {
                 o->OnUpdate();
-            }
+            m_ImGuiLayer->Begin();
+            for (auto o : m_LayerStack)
+                o->OnRender();
+            m_ImGuiLayer->End();
             m_Window->OnUpdate();
         }
     }
